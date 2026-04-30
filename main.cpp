@@ -379,36 +379,44 @@ void guardar_partidas(tListaSudokus &lista, int PR) {
 
 bool resolver_sudoku(tReglasSudoku& sudoku) {
 	bool ok = false;
-	sudoku.autocompletar();
-	if (sudoku.bloqueo()) ok = false;
-	else if (sudoku.terminado()) ok = true;
-	else {
-		int f_vacia = -1;
-		int c_vacia = -1;
-		bool encontrada = false;
-		for (int f = 0; f < sudoku.dame_dimension() && !encontrada; f++) {
-			for (int c = 0; c < sudoku.dame_dimension() && !encontrada; c++) {
-				if (sudoku.dame_celda(f, c).es_vacia()) {
-					f_vacia = f;
-					c_vacia = c;
-					encontrada = true;
+	bool empezar = true;
+	tReglasSudoku* aux = new tReglasSudoku(sudoku);
+	while (aux->autocompletar()) {
+		if (aux->bloqueo()) empezar = false;
+	}
+	if (empezar)
+	{
+		sudoku = *aux;
+		if (sudoku.bloqueo()) ok = false;
+		else if (sudoku.terminado()) ok = true;
+		else {
+			int f_vacia = -1;
+			int c_vacia = -1;
+			bool encontrada = false;
+			for (int f = 0; f < sudoku.dame_dimension() && !encontrada; f++) {
+				for (int c = 0; c < sudoku.dame_dimension() && !encontrada; c++) {
+					if (sudoku.dame_celda(f, c).es_vacia()) {
+						f_vacia = f;
+						c_vacia = c;
+						encontrada = true;
+					}
 				}
 			}
-		}
-		tReglasSudoku* aux = new tReglasSudoku(sudoku);
-		for (int v = 1; v <= sudoku.dame_dimension() && !ok; v++) {
-			if (sudoku.es_valor_posible(f_vacia, c_vacia, v)) {
-				sudoku.pon_valor(f_vacia, c_vacia, v);
-				bool extra = resolver_sudoku(sudoku);
-				if (extra == true) {
-					ok = true;
-				}
-				else {
-					sudoku = *aux;
+			aux = new tReglasSudoku(sudoku);
+			for (int v = 1; v <= sudoku.dame_dimension() && !ok; v++) {
+				if (sudoku.es_valor_posible(f_vacia, c_vacia, v)) {
+					sudoku.pon_valor(f_vacia, c_vacia, v);
+					bool extra = resolver_sudoku(sudoku);
+					if (extra == true) {
+						ok = true;
+					}
+					else {
+						sudoku = *aux;
+					}
 				}
 			}
+			delete aux;
 		}
-		delete aux;
 	}
 	return ok;
 }

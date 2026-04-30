@@ -66,7 +66,7 @@ public:
 	bool pon_valor(int f, int c, int v);									// pone v en (f,c)
 	bool quita_valor(int f, int c);											// pone la celda (f,c) a VACIA
 	void reset();															// recupera el Sudoku original
-	void autocompletar();													// rellena todas las celdas con un único valor posible
+	bool autocompletar();													// rellena todas las celdas con un único valor posible
 	void carga_sudoku(ifstream& archivo);									// carga un Sudoku original de un archivo
 	int cuantas_celdas_pueden_tener(int n_valores) const;
 	bool operator<(const tReglasSudoku& s2) const;

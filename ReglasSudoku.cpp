@@ -248,10 +248,11 @@ void tReglasSudoku::reset() {
 	rellena_arrValores();
 }
 
-void tReglasSudoku::autocompletar() {
+bool tReglasSudoku::autocompletar() {
 	int k;
 	int q;
 	int r;
+	bool puse_valor = false;
 	for (int i = 0; i < tablero.dame_Dim(); i++) {
 		for (int j = 0; j < tablero.dame_Dim(); j++) {
 			if (tablero.dame_Elem(i, j).es_vacia()) {
@@ -260,20 +261,25 @@ void tReglasSudoku::autocompletar() {
 				r = unica_celda_fila(i, j);
 				if (posibles_valores(i, j) == 1) {
 					pon_valor(i, j, unico_valor(i, j));
+					puse_valor = true;
 				}
 				else if (k != 0) {
 					pon_valor(i, j, k);
+					puse_valor = true;
 				}
 				else if (q != 0) {
 					pon_valor(i, j, q);
+					puse_valor = true;
 				}
 				else if (r != 0) {
 					pon_valor(i, j, r);
+					puse_valor = true;
 				}
 			}
 		}
 	}
 	rellena_arrValores();
+	return puse_valor;
 }
 
 void tReglasSudoku::carga_sudoku(ifstream& archivo) {
